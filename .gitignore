@@ -1,0 +1,35 @@
+# Environment / secrets
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/.next/
+frontend/node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+backend/.venv/
+
+# JtR runtime artifacts (never commit synthetic job output or crash logs)
+/tmp/jtr-lab/
+backend/**/*.pot
+backend/**/*.rec
+
+# Playwright
+test-results/
+playwright-report/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

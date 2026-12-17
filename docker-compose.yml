@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jtr-lab-backend
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./exercises:/app/exercises:ro
+    ports:
+      - "8000:8000"
+    networks:
+      - jtr-lab-net
+    restart: unless-stopped
+
+  # Local-dev only: the frontend is built and deployed on Vercel in
+  # production. This service exists so `docker compose up` gives a complete
+  # local environment without a separate frontend Dockerfile.
+  frontend:
+    image: node:20-alpine
+    container_name: jtr-lab-frontend
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    env_file:
+      - ./frontend/.env
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - jtr-lab-net
+
+networks:
+  jtr-lab-net:
+    driver: bridge
+
+volumes:
+  frontend-node-modules:
